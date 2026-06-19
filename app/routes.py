@@ -5,6 +5,7 @@ from flask import send_file, redirect
 from app import app
 from app.dashboard_screens.homescreen.homescreen import HomeScreen
 from app.dashboard_screens.newspaper.newspaper import NewspaperScreen
+from app.dashboard_screens.trmnl_webhook import post_image_to_trmnl
 
 
 @app.route('/')
@@ -21,6 +22,10 @@ def page1_homescreen():
 def page1_homescreen_render():
     homescreen = HomeScreen(app=app, static_directory=app.static_folder, filename='render/page1.bmp')
     homescreen.process_image(delete_interim_html=True)
+    try:
+        post_image_to_trmnl(f'{app.static_folder}/render/page1.bmp')
+    except Exception:
+        logging.exception('Failed to post page1 image to TRMNL webhook')
     return redirect('/page1')
     # return send_file(f'{app.static_folder}/render/page1.bmp', mimetype='image/bmp')
 
