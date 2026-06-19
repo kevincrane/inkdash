@@ -13,3 +13,7 @@ OWM_API_KEY = getenv('OWM_API_KEY')
 WEATHER_LAT = 37.8716
 WEATHER_LON = -122.2728
 TIMEZONE = 'America/Los_Angeles'
+
+# ##### TRMNL webhook configs #####
+TRMNL_WEBHOOK_URL = getenv('TRMNL_WEBHOOK_URL')
+TRMNL_WEBHOOK_ENABLED = getenv('TRMNL_WEBHOOK_ENABLED', 'false').lower() == 'true'
