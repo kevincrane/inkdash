@@ -1,7 +1,7 @@
 import io
-import logging
 
 import requests
+from flask import current_app
 from PIL import Image
 
 from app.config import TRMNL_WEBHOOK_URL, TRMNL_WEBHOOK_ENABLED
@@ -16,11 +16,11 @@ def post_image_to_trmnl(image_path: str) -> None:
         https://help.trmnl.com/en/articles/13213669-webhook-image
     """
     if not TRMNL_WEBHOOK_ENABLED:
-        logging.info('TRMNL webhook disabled; skipping image post')
+        current_app.logger.info('TRMNL webhook disabled; skipping image post')
         return
 
     if not TRMNL_WEBHOOK_URL:
-        logging.warning('TRMNL webhook enabled but TRMNL_WEBHOOK_URL is unset; skipping')
+        current_app.logger.warning('TRMNL webhook enabled but TRMNL_WEBHOOK_URL is unset; skipping')
         return
 
     png_buffer = io.BytesIO()
@@ -35,5 +35,5 @@ def post_image_to_trmnl(image_path: str) -> None:
         timeout=30,
     )
     response.raise_for_status()
-    logging.info('Posted page1 image to TRMNL webhook (%d KB, HTTP %s)',
-                 len(png_bytes) // 1024, response.status_code)
+    current_app.logger.info('Posted page1 image to TRMNL webhook (%d KB, HTTP %s)',
+                            len(png_bytes) // 1024, response.status_code)
